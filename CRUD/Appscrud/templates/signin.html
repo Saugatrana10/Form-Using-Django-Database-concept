@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<!-- From Uiverse.io by mi-series --> 
+<body>
+    <!-- From Uiverse.io by kennyotsu --> 
+<div class="background"></div>
+
+<div class="container">
+    <div class="form_area">
+        <p class="title">SIGN UP</p>
+        <form  method="post" action="{%url 'signin' %}">
+            {% csrf_token %}
+            <div class="form_group">
+                <label class="sub_title" for="name">Name</label>
+                <input name="username" placeholder="Enter your full name" class="form_style" type="text" required>
+            </div>
+            <div class="form_group">
+                <label class="sub_title" for="email">Email</label>
+                <input name="email" placeholder="Enter your email" id="email" class="form_style" type="email" required>
+            </div>
+            <div class="form_group">
+                <label class="sub_title" for="password">Password</label>
+                <input name="password" placeholder="Enter your password" id="password" class="form_style" type="password" required>
+            </div>
+            <div>
+                <button class="btn">SIGN UP</button>
+                <p>Have an Account? <a class="link" href="{% url 'form' %}">Login Here!</a></p>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
